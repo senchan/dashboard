@@ -1,0 +1,8 @@
+{
+  "name": "Family Dashboard",
+  "short_name": "家族ボード",
+  "start_url": "./index.html?mode=mobile",
+  "display": "standalone",
+  "background_color": "#0d1321",
+  "theme_color": "#0d1321"
+}

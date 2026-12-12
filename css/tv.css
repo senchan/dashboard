@@ -1,0 +1,87 @@
+/* 32インチ（16:9）でスクロール無し・2〜3m先から読めるスケーリング */
+.app.mode-tv {
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+  display: grid;
+  grid-template-rows: 7.5vh 22vh 1fr;
+  gap: 12px;
+  padding-bottom: 12px;
+}
+
+.app.mode-tv .ticker-bar {
+  font-size: clamp(18px, 1.55vw, 28px);
+}
+
+.app.mode-tv .clock-timer-panel {
+  margin: 0 14px;
+}
+
+.app.mode-tv .clock-time {
+  font-size: clamp(54px, 5.6vw, 108px);
+}
+
+.app.mode-tv .clock-date {
+  font-size: clamp(20px, 1.6vw, 30px);
+}
+
+.app.mode-tv .timer-title {
+  font-size: clamp(16px, 1.3vw, 24px);
+}
+
+.app.mode-tv .timer-remain {
+  font-size: clamp(34px, 3.2vw, 62px);
+}
+
+.app.mode-tv .mobile-controls-panel {
+  display: none;
+}
+
+.app.mode-tv .main-grid {
+  margin: 0 14px;
+  display: grid;
+  grid-template-columns: 33% 1fr;
+  gap: 14px;
+  min-height: 0;
+}
+
+.app.mode-tv .right-column {
+  display: grid;
+  grid-template-rows: 57% 1fr;
+  gap: 14px;
+  min-height: 0;
+}
+
+.app.mode-tv .panel-header {
+  font-size: clamp(15px, 1.15vw, 21px);
+}
+
+.app.mode-tv .timeline-name,
+.app.mode-tv .chore-name {
+  font-size: clamp(16px, 1.25vw, 22px);
+  width: 78px;
+}
+
+.app.mode-tv .timeline-axis {
+  margin-left: 88px;
+}
+
+.app.mode-tv .timeline-track {
+  height: clamp(46px, 5.2vh, 64px);
+}
+
+.app.mode-tv .timeline-block {
+  font-size: clamp(14px, 1.05vw, 20px);
+}
+
+.app.mode-tv .chore-row {
+  grid-template-columns: 78px 1fr 124px;
+}
+
+.app.mode-tv .chore-bar-area {
+  height: clamp(28px, 3.4vh, 42px);
+}
+
+.app.mode-tv .chore-count {
+  font-size: clamp(16px, 1.35vw, 24px);
+}

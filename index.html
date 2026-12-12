@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Family Dashboard</title>
+  <link rel="manifest" href="./manifest.json" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="stylesheet" href="./css/base.css" />
+  <link rel="stylesheet" href="./css/tv.css" />
+  <link rel="stylesheet" href="./css/mobile.css" />
+</head>
+<body>
+  <div id="app" class="app">
+    <!-- 最上部：天気・運行情報ティッカー -->
+    <header id="ticker-bar" class="ticker-bar"></header>
+
+    <!-- 上段：時計 ＋ 出発カウントダウン / ポモドーロ -->
+    <section id="clock-timer-panel" class="panel clock-timer-panel"></section>
+
+    <!-- スマホ専用：操作パネル（TVモードでは非表示） -->
+    <section id="mobile-controls-panel" class="panel mobile-controls-panel"></section>
+
+    <!-- メイン領域 -->
+    <main class="main-grid">
+      <section id="week-events-panel" class="panel week-events-panel"></section>
+      <div class="right-column">
+        <section id="timeline-panel" class="panel timeline-panel"></section>
+        <section id="chores-panel" class="panel chores-panel"></section>
+      </div>
+    </main>
+
+    <!-- 右下の極小ステータス（クリックで接続設定を開く） -->
+    <button id="status-btn" class="status-btn" title="接続設定">●</button>
+  </div>
+
+  <!-- 接続設定モーダル -->
+  <div id="setup-modal" class="modal hidden">
+    <div class="modal-card">
+      <h2>ダッシュボード接続設定</h2>
+      <p class="modal-note">GASのウェブアプリURLと、スプレッドシート <code>config</code> の <code>api_token</code> を入力してください。</p>
+      <label>GAS Web App URL
+        <input id="cfg-gas-url" type="url" placeholder="https://script.google.com/macros/s/.../exec" />
+      </label>
+      <label>API Token
+        <input id="cfg-token" type="password" placeholder="api_token" />
+      </label>
+      <label>表示モード
+        <select id="cfg-mode">
+          <option value="auto">自動判定（幅で切替）</option>
+          <option value="tv">32インチ TVモード（View専用）</option>
+          <option value="mobile">スマホモード（View＋操作）</option>
+        </select>
+      </label>
+      <div class="modal-actions">
+        <button id="btn-save-cfg" class="btn-primary">保存して接続</button>
+        <button id="btn-demo-mode" class="btn-secondary">デモデータで表示</button>
+        <button id="btn-close-modal" class="btn-ghost">閉じる</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>
